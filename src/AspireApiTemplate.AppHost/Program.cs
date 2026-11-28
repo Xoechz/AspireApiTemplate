@@ -11,12 +11,12 @@ var sql = builder.AddSqlServer("sql")
 
 var db = sql.AddDatabase("DBTEMPLATENAME");
 
-var seeder = builder.AddProject<Projects.SeederProject>("DatabaseSeeder")
+var seeder = builder.AddDotnetProject("DatabaseSeeder", "../AspireApiTemplate.Seeder/AspireApiTemplate.Seeder.csproj")
     .WithIconName("Database")
     .WithReference(db)
     .WaitFor(db);
 
-var api = builder.AddProject<Projects.WebApiProject>("WebAPI")
+var api = builder.AddDotnetProject("WebAPI", "../AspireApiTemplate.WebAPI/AspireApiTemplate.WebAPI.csproj")
     .WithIconName("Server")
     .WithHttpsEndpoint(HTTPS_PORT, name: "https-tcp") // for HTTP/1.1, HTTP/2
     .WithEndpoint("https-udp", e =>

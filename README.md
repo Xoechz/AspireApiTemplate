@@ -6,11 +6,12 @@ A .NET 11 Web API template with Aspire, SQL Server, and a one-shot database seed
 dotnet new install ./src
 dotnet new aspire-monolith --name MyApi --DbName MyDatabase --PortHttps 5799
 cd MyApi
+dotnet tool restore
 dotnet build
-aspire start
+dotnet tool run aspire start
 ```
 
-Building requires the .NET 11 SDK. Running the AppHost also requires the Aspire CLI, a container runtime, and a local HTTPS development certificate.
+Building requires the .NET 11 SDK and the Aspire 17 CLI bundle, which the AppHost resolves through the local tool manifest. A system-wide `aspire` installation can coexist with the pinned CLI. Running the AppHost also requires a container runtime and a local HTTPS development certificate.
 
 In Development, the Web API serves Scalar at `/scalar`, the OpenAPI document at `/openapi/v1.json`, and health checks at `/alive` and `/health`. The readiness check includes SQL Server. The API starts after the seeder has applied migrations and inserted any missing sample rows.
 

@@ -1,23 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <Sdk Name="Aspire.AppHost.Sdk" Version="13.6.5" />
-
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <UserSecretsId>711212cb-6549-42bc-bd0f-bc97c6239201</UserSecretsId>
-    <!-- Resolve dashboard and orchestration packages through NuGet so builds do not need the Aspire CLI. -->
-    <AspireUseCliBundle>false</AspireUseCliBundle>
-    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);ASPIRE010</MSBuildWarningsAsMessages>
+    <!-- Resolve the Aspire CLI bundle using the local tool manifest instead of PATH. -->
+    <AspireCliInvocationMode>Dnx</AspireCliInvocationMode>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
     <PackageReference Include="Aspire.Hosting.SqlServer" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="../AspireApiTemplate.WebAPI/AspireApiTemplate.WebAPI.csproj" AspireProjectMetadataTypeName="WebApiProject" />
-    <ProjectReference Include="../AspireApiTemplate.Seeder/AspireApiTemplate.Seeder.csproj" AspireProjectMetadataTypeName="SeederProject" />
   </ItemGroup>
 
 </Project>
