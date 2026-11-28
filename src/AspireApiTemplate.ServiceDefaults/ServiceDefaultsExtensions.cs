@@ -14,8 +14,8 @@ namespace AspireApiTemplate.ServiceDefaults;
 public static class ServiceDefaultsExtensions
 {
     private const string LIVENESS_TAG = "live";
-    private const string LIVENESS_PATH = "/alive";
-    private const string READINESS_PATH = "/health";
+    internal const string LIVENESS_PATH = "/alive";
+    internal const string READINESS_PATH = "/health";
 
     public static void AddServiceDefaults(this IHostApplicationBuilder builder)
     {
@@ -34,14 +34,15 @@ public static class ServiceDefaultsExtensions
 
     public static void MapDefaultEndpoints(this WebApplication app)
     {
-        if (app.Environment.IsDevelopment())
+        app.MapHealthChecks(READINESS_PATH)
+            .CacheOutput(EndpointPolicies.PROBE)
+            .RequireRateLimiting(READINESS_PATH);
+        app.MapHealthChecks(LIVENESS_PATH, new HealthCheckOptions
         {
-            app.MapHealthChecks(READINESS_PATH);
-            app.MapHealthChecks(LIVENESS_PATH, new HealthCheckOptions
-            {
-                Predicate = check => check.Tags.Contains(LIVENESS_TAG)
-            });
-        }
+            Predicate = check => check.Tags.Contains(LIVENESS_TAG)
+        })
+            .CacheOutput(EndpointPolicies.PROBE)
+            .RequireRateLimiting(LIVENESS_PATH);
     }
 
     private static void ConfigureOpenTelemetry(IHostApplicationBuilder builder)

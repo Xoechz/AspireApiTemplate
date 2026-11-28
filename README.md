@@ -13,7 +13,7 @@ dotnet tool run aspire start
 
 Building requires the .NET 11 SDK and the Aspire 17 CLI bundle, which the AppHost resolves through the local tool manifest. A system-wide `aspire` installation can coexist with the pinned CLI. Running the AppHost also requires a container runtime and a local HTTPS development certificate.
 
-In Development, the Web API serves Scalar at `/scalar`, the OpenAPI document at `/openapi/v1.json`, and health checks at `/alive` and `/health`. The readiness check includes SQL Server. The API starts after the seeder has applied migrations and inserted any missing sample rows.
+In Development, the Web API serves Scalar at `/scalar` and OpenAPI at `/openapi/v1.json`. Health checks at `/alive` and `/health` are available in all environments; readiness includes SQL Server. The seeder applies migrations before the API starts and inserts missing sample rows only in Development. See the [generated README](src/README.md) for paging, migration commands, origin cache lifetimes and rate limits behind cloudflared.
 
 Write OpenAPI descriptions in XML comments on controller actions and contract models. ASP.NET Core uses `<summary>`, `<response>`, and `<example>` comments to populate the document that Scalar displays. Use response attributes to declare status codes and payload types.
 

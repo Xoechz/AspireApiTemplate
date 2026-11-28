@@ -1,6 +1,7 @@
 ﻿using AspireApiTemplate.Contracts.Models;
 using AspireApiTemplate.Contracts.Services;
 using AspireApiTemplate.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace AspireApiTemplate.Logic.Services;
 
@@ -14,14 +15,22 @@ public class ExampleService(TemplateContext context) : IExampleService
 
     #region Public Methods
 
-    public IEnumerable<ExampleCore> GetExamples()
+    public async Task<IReadOnlyList<ExampleCore>> GetExamples(int? after, int limit, CancellationToken cancellationToken)
     {
-        return _context.Examples
+        var examples = _context.Examples.AsQueryable();
+        if (after.HasValue)
+        {
+            examples = examples.Where(example => example.ExampleKey > after.Value);
+        }
+
+        return await examples
+            .OrderBy(example => example.ExampleKey)
+            .Take(limit)
             .Select(example => new ExampleCore
             {
                 ExampleKey = example.ExampleKey
             })
-            .ToList();
+            .ToListAsync(cancellationToken);
     }
 
     #endregion Public Methods

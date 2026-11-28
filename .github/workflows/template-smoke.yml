@@ -1,0 +1,53 @@
+name: Generated template smoke test
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: src/global.json
+      - name: Generate a renamed solution
+        run: |
+          dotnet new install ./src
+          dotnet new aspire-monolith --name Smoke.Api --DbName sql --PortHttps 5941 --no-restore -o "$RUNNER_TEMP/generated"
+      - name: Verify startup, pagination and repeatable seeding
+        working-directory: ${{ runner.temp }}/generated
+        run: |
+          test -f .gitignore
+          dotnet tool restore
+          dotnet dev-certs https
+          dotnet build
+          aspire() { dotnet tool run aspire "$@" --non-interactive; }
+          trap 'aspire stop' EXIT
+          for run in 1 2; do
+            aspire start
+            aspire wait WebAPI --timeout 180
+            curl -kfsS --retry 5 --retry-connrefused https://localhost:5941/Example | jq -e 'map(.exampleKey) == [1,2]'
+            curl -kfsS 'https://localhost:5941/Example?after=1&limit=1' | jq -e 'map(.exampleKey) == [2]'
+            curl -kfsS 'https://localhost:5941/Example?after=2' | jq -e '. == []'
+            curl -kfsS https://localhost:5941/health | grep -Fx Healthy
+            if [[ $run == 1 ]]; then aspire stop; fi
+          done
+      - name: Verify production probes without a database
+        working-directory: ${{ runner.temp }}/generated
+        env:
+          DOTNET_ENVIRONMENT: Production
+          ASPNETCORE_URLS: http://127.0.0.1:5964
+          ConnectionStrings__appdb: Server=127.0.0.1,1;Database=unavailable;Integrated Security=True;Connect Timeout=1;ConnectRetryCount=0
+          EndpointPolicies__ProbeRequestsPerMinute: 2
+        run: |
+          dotnet run --no-build --no-launch-profile --project Smoke.Api.WebAPI &
+          api=$!
+          trap 'kill "$api"' EXIT
+          url=http://127.0.0.1:5964
+          curl -fsS --retry 6 --retry-connrefused "$url/alive" | grep -Fx Healthy
+          curl -fsSi "$url/alive" | grep -i '^Age:'
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$url/alive")" = 429
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$url/health")" = 503

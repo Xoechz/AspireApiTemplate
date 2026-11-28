@@ -1,13 +1,19 @@
 ﻿using AspireApiTemplate.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Hosting;
 
 namespace AspireApiTemplate.Seeder;
 
-internal class Seeder(TemplateContext context)
+internal class Seeder(TemplateContext context, IHostEnvironment environment)
 {
     public async Task Seed(CancellationToken cancellationToken)
     {
         await context.Database.MigrateAsync(cancellationToken);
+
+        if (!environment.IsDevelopment())
+        {
+            return;
+        }
 
         await context.Database.ExecuteSqlRawAsync(
             """

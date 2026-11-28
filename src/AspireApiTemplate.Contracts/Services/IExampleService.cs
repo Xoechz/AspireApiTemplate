@@ -7,5 +7,5 @@ public interface IExampleService
 {
     /// <summary>Gets the stored examples.</summary>
     /// <returns>The examples, or an empty collection if none exist.</returns>
-    IEnumerable<ExampleCore> GetExamples();
+    Task<IReadOnlyList<ExampleCore>> GetExamples(int? after, int limit, CancellationToken cancellationToken);
 }

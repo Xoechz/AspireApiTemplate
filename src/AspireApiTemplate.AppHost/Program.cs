@@ -9,7 +9,7 @@ var sql = builder.AddSqlServer("sql")
     .WithLifetime(ContainerLifetime.Persistent)
     .WithDataVolume();
 
-var db = sql.AddDatabase("DBTEMPLATENAME");
+var db = sql.AddDatabase("appdb", databaseName: "DBTEMPLATENAME");
 
 var seeder = builder.AddDotnetProject("DatabaseSeeder", "../AspireApiTemplate.Seeder/AspireApiTemplate.Seeder.csproj")
     .WithIconName("Database")
@@ -31,6 +31,7 @@ var api = builder.AddDotnetProject("WebAPI", "../AspireApiTemplate.WebAPI/Aspire
 
 if (builder.ExecutionContext.IsRunMode && builder.Environment.IsDevelopment())
 {
+    seeder.WithEnvironment("DOTNET_ENVIRONMENT", Environments.Development);
     api.WithEnvironment("ASPNETCORE_ENVIRONMENT", Environments.Development)
         .WithUrlForEndpoint("https-tcp", endpoint => endpoint.Url = "/scalar");
 }

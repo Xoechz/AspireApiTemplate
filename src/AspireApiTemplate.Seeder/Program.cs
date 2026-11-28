@@ -10,8 +10,8 @@ var builder = Host.CreateApplicationBuilder(args);
 builder.AddServiceDefaults();
 builder.Services.AddScoped<Seeder>();
 
-var connectionString = builder.Configuration.GetConnectionString("DBTEMPLATENAME")
-    ?? throw new InvalidOperationException("The 'DBTEMPLATENAME' connection string is not configured.");
+var connectionString = builder.Configuration.GetConnectionString("appdb")
+    ?? throw new InvalidOperationException("The 'appdb' connection string is not configured.");
 
 builder.Services.AddDbContext<TemplateContext>(options => options.UseSqlServer(connectionString));
 
