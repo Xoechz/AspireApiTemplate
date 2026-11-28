@@ -1,4 +1,4 @@
-using AspireApiTemplate.Contracts.Models;
+﻿using AspireApiTemplate.Contracts.Models;
 using AspireApiTemplate.Contracts.Services;
 using AspireApiTemplate.Data;
 
@@ -16,10 +16,12 @@ public class ExampleService(TemplateContext context) : IExampleService
 
     public IEnumerable<ExampleCore> GetExamples()
     {
-        return _context.Examples.Select(e => new ExampleCore
-        {
-            ExampleKey = e.ExampleKey
-        });
+        return _context.Examples
+            .Select(example => new ExampleCore
+            {
+                ExampleKey = example.ExampleKey
+            })
+            .ToList();
     }
 
     #endregion Public Methods

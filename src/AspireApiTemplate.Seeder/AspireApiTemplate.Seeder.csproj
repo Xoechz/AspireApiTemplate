@@ -1,18 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk.Worker">
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-  </PropertyGroup>
-
   <ItemGroup>
-    <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="Aspire.Microsoft.EntityFrameworkCore.SqlServer" Version="9.5.2" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\AspireApiTemplate.Data\AspireApiTemplate.Data.csproj" />
+    <ProjectReference Include="../AspireApiTemplate.Data/AspireApiTemplate.Data.csproj" />
+    <ProjectReference Include="../AspireApiTemplate.ServiceDefaults/AspireApiTemplate.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>

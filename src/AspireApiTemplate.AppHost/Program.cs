@@ -1,4 +1,7 @@
-﻿using System.Net.Sockets;
+﻿using Microsoft.Extensions.Hosting;
+using System.Net.Sockets;
+
+const int HTTPS_PORT = 5_799;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
@@ -8,24 +11,28 @@ var sql = builder.AddSqlServer("sql")
 
 var db = sql.AddDatabase("DBTEMPLATENAME");
 
-var seeder = builder.AddProject<Projects.AspireApiTemplate_Seeder>("DatabaseSeeder")
+var seeder = builder.AddProject<Projects.SeederProject>("DatabaseSeeder")
     .WithIconName("Database")
     .WithReference(db)
     .WaitFor(db);
 
-var server = builder.AddProject<Projects.AspireApiTemplate_WebAPI>("WebAPI")
+var api = builder.AddProject<Projects.WebApiProject>("WebAPI")
     .WithIconName("Server")
-    .WithHttpsEndpoint(0123456789, name: "https-tcp") // for HTTP/1.1, HTTP/2
+    .WithHttpsEndpoint(HTTPS_PORT, name: "https-tcp") // for HTTP/1.1, HTTP/2
     .WithEndpoint("https-udp", e =>
     {
-        e.Port = 0123456789;
+        e.Port = HTTPS_PORT;
         e.Transport = "http3";
         e.Protocol = ProtocolType.Udp;
         e.UriScheme = "https";
     })
-    .WithUrlForEndpoint("https-tcp", e => e.Url = "https://localhost:0123456789/swagger")
-    .WithUrlForEndpoint("https-udp", e => e.Url = "https://localhost:0123456789/swagger")
     .WithReference(db)
-    .WaitFor(seeder);
+    .WaitForCompletion(seeder);
+
+if (builder.ExecutionContext.IsRunMode && builder.Environment.IsDevelopment())
+{
+    api.WithEnvironment("ASPNETCORE_ENVIRONMENT", Environments.Development)
+        .WithUrlForEndpoint("https-tcp", endpoint => endpoint.Url = "/scalar");
+}
 
 await builder.Build().RunAsync();

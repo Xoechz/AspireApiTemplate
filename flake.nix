@@ -14,12 +14,12 @@
         default = pkgs.mkShell {
           name = "dotnet";
           nativeBuildInputs = with pkgs; [
-            dotnetCorePackages.sdk_9_0
+            dotnetCorePackages.sdk_11_0
             libmsquic
           ];
 
-          DOTNET_BIN = "${pkgs.dotnetCorePackages.sdk_9_0}/bin/dotnet";
-          DOTNET_ROOT = "${pkgs.dotnetCorePackages.sdk_9_0}/share/dotnet";
+          DOTNET_BIN = "${pkgs.dotnetCorePackages.sdk_11_0}/bin/dotnet";
+          DOTNET_ROOT = "${pkgs.dotnetCorePackages.sdk_11_0}/share/dotnet";
         };
       };
   };

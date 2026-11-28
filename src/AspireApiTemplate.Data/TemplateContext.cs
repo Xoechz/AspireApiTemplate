@@ -1,5 +1,4 @@
-﻿using AspireApiTemplate.Data.Entities;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace AspireApiTemplate.Data;
 
@@ -7,7 +6,7 @@ public class TemplateContext(DbContextOptions<TemplateContext> options) : DbCont
 {
     #region Public Properties
 
-    public DbSet<Example> Examples => Set<Example>();
+    public DbSet<Entities.Example> Examples => Set<Entities.Example>();
 
     #endregion Public Properties
 }

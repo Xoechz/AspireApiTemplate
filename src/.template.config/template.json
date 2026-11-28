@@ -10,19 +10,29 @@
     "identity": "AspireApiTemplate.Monolith.Template",
     "name": "Aspire Monolith API (Aspire + Seeder)",
     "shortName": "aspire-monolith",
-    "sourceName": "AspireApiTemplate",
+    "defaultName": "AspireApiTemplate",
     "description": "Monolithic WebAPI with Aspire AppHost, SQL Server resource, data seeder, layered projects (Data, Logic, Contracts).",
     "tags": {
         "language": "C#",
         "type": "solution"
     },
     "preferNameDirectory": true,
+    "guids": [
+        "711212cb-6549-42bc-bd0f-bc97c6239201"
+    ],
     "symbols": {
+        "projectName": {
+            "type": "derived",
+            "valueSource": "name",
+            "valueTransform": "safe_namespace",
+            "replaces": "AspireApiTemplate",
+            "fileRename": "AspireApiTemplate"
+        },
         "PortHttps": {
             "type": "parameter",
             "datatype": "int",
             "defaultValue": "5799",
-            "replaces": "0123456789",
+            "replaces": "5_799",
             "description": "HTTPS port for the WebAPI endpoint"
         },
         "DbName": {
@@ -31,40 +41,29 @@
             "defaultValue": "DB",
             "replaces": "DBTEMPLATENAME",
             "description": "Database name for initial SQL Server database"
+        },
+        "no-restore": {
+            "type": "parameter",
+            "datatype": "bool",
+            "defaultValue": "false",
+            "description": "Skip NuGet package restore"
         }
     },
     "primaryOutputs": [
         {
-            "path": "src/AspireApiTemplate.AppHost/AspireApiTemplate.AppHost.csproj"
-        },
-        {
-            "path": "src/AspireApiTemplate.WebAPI/AspireApiTemplate.WebAPI.csproj"
-        },
-        {
-            "path": "src/AspireApiTemplate.Data/AspireApiTemplate.Data.csproj"
-        },
-        {
-            "path": "src/AspireApiTemplate.Logic/AspireApiTemplate.Logic.csproj"
-        },
-        {
-            "path": "src/AspireApiTemplate.Contracts/AspireApiTemplate.Contracts.csproj"
-        },
-        {
-            "path": "src/AspireApiTemplate.Seeder/AspireApiTemplate.Seeder.csproj"
+            "path": "AspireApiTemplate.slnx"
         }
     ],
     "postActions": [
         {
-            "actionId": "E2E2DD2E-A4D3-468A-B66E-6FA161443B9F",
+            "condition": "(!no-restore)",
+            "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
             "description": "Restore NuGet packages",
             "manualInstructions": [
                 {
                     "text": "Run 'dotnet restore'"
                 }
             ],
-            "args": {
-                "targetFiles": "**/*.csproj"
-            },
             "continueOnError": true
         }
     ],

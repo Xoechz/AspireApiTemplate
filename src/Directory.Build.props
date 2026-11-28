@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- Allow underscores in constants and test names, and standard ILogger calls. -->
+    <NoWarn>$(NoWarn);CA1707;CA1848</NoWarn>
+  </PropertyGroup>
+</Project>
