@@ -2,18 +2,18 @@
   "version": 1,
   "isRoot": true,
   "tools": {
-    "aspire.cli": {
-      "version": "17.0.0",
-      "commands": [
-        "aspire"
-      ]
-    },
     "dotnet-ef": {
       "version": "11.0.0",
       "commands": [
         "dotnet-ef"
       ],
       "rollForward": false
+    },
+    "aspire.cli": {
+      "version": "17.0.0",
+      "commands": [
+        "aspire"
+      ]
     }
   }
 }
