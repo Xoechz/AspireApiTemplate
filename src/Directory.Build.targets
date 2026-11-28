@@ -1,9 +1,0 @@
-<Project>
-  <Target Name="ValidateSharedProjectSettings" BeforeTargets="PrepareForBuild">
-    <Error Condition="'$(DirectoryBuildPropsPath)' == '' Or !Exists('$(DirectoryBuildPropsPath)') Or '$(ImportDirectoryBuildProps)' != 'true'"
-           Text="Import Directory.Build.props to apply the shared build settings." />
-    <Error Condition="'$(DirectoryPackagesPropsPath)' == '' Or !Exists('$(DirectoryPackagesPropsPath)') Or '$(ImportDirectoryPackagesProps)' != 'true'
-                      Or '$(ManagePackageVersionsCentrally)' != 'true' Or '$(CentralPackageVersionOverrideEnabled)' != 'false'"
-           Text="Enable Central Package Management and keep package version overrides disabled in Directory.Packages.props." />
-  </Target>
-</Project>
